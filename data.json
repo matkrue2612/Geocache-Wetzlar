@@ -1,0 +1,98 @@
+{
+  "Alpha": [
+    {
+      "place": "Wetzlarer Dom",
+      "gps": "50.5618, 8.5041",
+      "task": "ByteBoss: Zähle die großen Fenster auf der Vorderseite des Doms. Multipliziere die Zahl mit 3.",
+      "note": "Die Fensterzählung bezieht sich auf die Hauptfassade."
+    },
+    {
+      "place": "Museum Lemmers-Danforth",
+      "gps": "50.5605, 8.5026",
+      "task": "ByteBoss: Addiere die beiden Jahreszahlen auf den Tafeln links vom Eingang. Ziehe dann 1990 ab. Bilde die Quersumme.",
+      "note": "Beziehe dich nur auf die zwei größten, gut sichtbaren Jahreszahlen."
+    },
+    {
+      "place": "Säuturm",
+      "gps": "50.5602, 8.5073",
+      "task": "ByteBoss: Zähle die großen Steine im Torbogen und ziehe 5 ab.",
+      "note": "Zähle die klar abgegrenzten Bogensteine (keine Fugen)."
+    },
+    {
+      "place": "Rosengärtchen Freilichtbühne",
+      "gps": "50.5609, 8.5060",
+      "task": "ByteBoss: Finde den roten Sitz in der vordersten Reihe. Nimm die Zahl auf der Rücklehne und multipliziere sie mit 2.",
+      "note": "Vorderste Reihe = reihenweit vorne, nicht seitlich."
+    },
+    {
+      "place": "Alte Brücke",
+      "gps": "50.5611, 8.5015",
+      "task": "ByteBoss: Zähle die Bögen der Brücke und multipliziere mit der Zahl der Laternen.",
+      "note": "Nur die sichtbaren Steinbögen der Hauptbrücke zählen."
+    }
+  ],
+  "Beta": [
+    {
+      "place": "Museum Lemmers-Danforth",
+      "gps": "50.5605, 8.5026",
+      "task": "ByteBoss: Finde die kleinste Jahreszahl auf der linken Tafel und addiere 200.",
+      "note": "Nur Zahlen auf der linken Infotafel verwenden."
+    },
+    {
+      "place": "Rosengärtchen Freilichtbühne",
+      "gps": "50.5609, 8.5060",
+      "task": "ByteBoss: Finde den Sitz mit der größten Nummer in der ersten Reihe und bilde die Quersumme.",
+      "note": "Erste Reihe = vorne an der Bühne."
+    },
+    {
+      "place": "Wetzlarer Dom",
+      "gps": "50.5618, 8.5041",
+      "task": "ByteBoss: Zähle die Glockenfenster im Turm und addiere 5.",
+      "note": "Glockenfenster = offene Schallöffnungen im Turmbereich."
+    },
+    {
+      "place": "Alte Brücke",
+      "gps": "50.5611, 8.5015",
+      "task": "ByteBoss: Multipliziere die Zahl der Bögen der Brücke mit 5.",
+      "note": "Nur die Steinbögen zählen."
+    },
+    {
+      "place": "Säuturm",
+      "gps": "50.5602, 8.5073",
+      "task": "ByteBoss: Zähle die Metallstreben am Tor und addiere 4.",
+      "note": "Nur vertikale Streben mitzählen."
+    }
+  ],
+  "Gamma": [
+    {
+      "place": "Säuturm",
+      "gps": "50.5602, 8.5073",
+      "task": "ByteBoss: Zähle die großen Steine im Torbogen und multipliziere mit 2.",
+      "note": "Zähle die klar abgegrenzten Bogensteine (keine Fugen)."
+    },
+    {
+      "place": "Alte Brücke",
+      "gps": "50.5611, 8.5015",
+      "task": "ByteBoss: Multipliziere die Zahl der Bögen der Brücke mit 5.",
+      "note": "Nur die Steinbögen zählen."
+    },
+    {
+      "place": "Rosengärtchen Freilichtbühne",
+      "gps": "50.5609, 8.5060",
+      "task": "ByteBoss: Finde den blauen Sitz in der dritten Reihe. Addiere 7 zur Zahl auf der Rücklehne.",
+      "note": "Dritte Reihe = von vorn gezählt."
+    },
+    {
+      "place": "Wetzlarer Dom",
+      "gps": "50.5618, 8.5041",
+      "task": "ByteBoss: Zähle die Türen auf der Vorderseite des Doms und multipliziere mit 6.",
+      "note": "Nur die Haupteingangsseite zählen."
+    },
+    {
+      "place": "Museum Lemmers-Danforth",
+      "gps": "50.5605, 8.5026",
+      "task": "ByteBoss: Subtrahiere die kleinere Jahreszahl von der größeren auf der linken Tafel und bilde die Quersumme.",
+      "note": "Nur Zahlen der linken Infotafel verwenden."
+    }
+  ]
+}

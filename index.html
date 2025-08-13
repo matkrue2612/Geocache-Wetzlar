@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operation Reconnect – Aufgaben</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;margin:0;padding:0;background:#f6f8fb;color:#0b1a33}
+    header{background:#0B3D91;color:#fff;padding:16px 20px}
+    h1{margin:0;font-size:1.4rem}
+    main{max-width:900px;margin:0 auto;padding:20px}
+    .card{background:#fff;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.06);padding:18px;margin-bottom:16px}
+    label{font-weight:600;margin-right:8px}
+    select, button{font-size:1rem;padding:10px 12px;border-radius:10px;border:1px solid #c9d4e5}
+    button{background:#0B3D91;color:#fff;border:none;cursor:pointer}
+    button:hover{filter:brightness(1.05)}
+    .muted{color:#5b6b85}
+    .task{font-size:1.1rem;line-height:1.5}
+    .meta{display:flex;gap:14px;flex-wrap:wrap;color:#334}
+    .pill{background:#eef3ff;padding:6px 10px;border-radius:999px;border:1px solid #caddff}
+    .footer{font-size:.9rem;color:#64748b;margin-top:14px}
+    .hint{background:#fef9c3;border:1px solid #fde68a;padding:10px;border-radius:10px}
+    .codebox{background:#0b3d9111;border:1px dashed #0B3D91;padding:10px;border-radius:10px}
+  </style>
+</head>
+<body>
+<header><h1>Operation Reconnect – Aufgaben</h1></header>
+<main>
+  <div class="card">
+    <p class="muted">Direkte Deep-Links: <code>#Alpha-1</code> bis <code>#Alpha-5</code> (entsprechend Beta/Gamma).</p>
+    <div>
+      <label for="route">Route</label>
+      <select id="route"><option>Alpha</option><option>Beta</option><option>Gamma</option></select>
+      <label for="station">Station</label>
+      <select id="station"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+      <button id="go">Anzeigen</button>
+    </div>
+  </div>
+  <div id="content" class="card" style="display:none">
+    <h2 id="title" style="margin-top:0"></h2>
+    <div class="meta">
+      <div class="pill">Route: <span id="routeName"></span></div>
+      <div class="pill">Station: <span id="stationNr"></span> / 5</div>
+      <div class="pill">GPS: <span id="gps"></span></div>
+    </div>
+    <p class="task" id="task"></p>
+    <p class="hint" id="note"></p>
+    <div class="footer">Bleibt vorsichtig an Straßen, achtet auf den Verkehr und bleibt als Team zusammen.</div>
+  </div>
+  <div class="card codebox">
+    <strong>Finalhinweis (Ziel Bebelschule)</strong>
+    <p>Addiert die 1. und 3. Zahl eurer Route, multipliziert das Ergebnis mit der 5. Zahl und zieht die 2. Zahl ab. Das Ergebnis ist euer Mastercode für das Zahlenschloss.</p>
+  </div>
+</main>
+<script>
+async function loadData(){ const res = await fetch('data.json'); return await res.json(); }
+function parseHash(){ const h=(location.hash||'').replace('#','').trim(); if(!h) return null; const m=h.match(/^(Alpha|Beta|Gamma)-(\d)$/); if(!m) return null; return {route:m[1], station:parseInt(m[2],10)}; }
+function show(data, route, station){
+  const list = data[route]; const item = list[station-1];
+  document.getElementById('content').style.display='block';
+  document.getElementById('title').textContent=item.place;
+  document.getElementById('routeName').textContent=route;
+  document.getElementById('stationNr').textContent=station;
+  document.getElementById('gps').textContent=item.gps;
+  document.getElementById('task').textContent=item.task;
+  document.getElementById('note').textContent=item.note;
+  document.getElementById('route').value=route;
+  document.getElementById('station').value=String(station);
+}
+(async()=>{
+  const data=await loadData();
+  const selRoute=document.getElementById('route');
+  const selStation=document.getElementById('station');
+  document.getElementById('go').addEventListener('click',()=>{
+    const r=selRoute.value; const s=parseInt(selStation.value,10);
+    location.hash=r+'-'+s; show(data,r,s);
+  });
+  window.addEventListener('hashchange',()=>{ const p=parseHash(); if(p){ show(data,p.route,p.station); } });
+  const p=parseHash(); if(p){ show(data,p.route,p.station); }
+})();
+</script>
+</body>
+</html>
